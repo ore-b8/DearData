@@ -19,14 +19,14 @@ void setup() {
 
   frameRate(60);
 
-//loads the csv file from the data folder 
+// loads the csv file from the data folder 
   rawData = loadStrings("myData1.csv");
   
-//creates a 2d array with the same no. of rows as the table
+// creates a 2d array with the same no. of rows as the table
   data = new String[rawData.length][];
-//goes through every row in the file
+// goes through every row in the file
   for (int i = 0; i < rawData.length; i++) {
-//splits each row into seperate values using a comma 
+// splits each row into seperate values using a comma 
     String[] dataItems = split(rawData[i], ",");
 
     data[i] = new String[dataItems.length];
@@ -46,7 +46,7 @@ void setup() {
     String bagColour = trim(data[i][2]);
     String bagSizeCategory = trim(data[i][3]);
 
-//creates a new Bag object using the table information
+// creates a new Bag object using the table information
     bags[i] = new Bag(bagType, bagColour, bagSizeCategory);
   }
 
@@ -58,7 +58,7 @@ void setup() {
 
 void draw() {
 
-  //horizontal line near the top of the creen 
+  // horizontal line near the top of the creen 
   stroke(180, 180, 180);
   line(0, 25, width, 25);
 
@@ -66,7 +66,7 @@ void draw() {
   // updates the movement of each bag
   for (int i = 0; i < bags.length; i++) {
 
-    if (bags[i] != null) {
+  {
       bags[i].update();
     }
   }
@@ -75,13 +75,8 @@ void draw() {
   // connect bags of the same type with a line 
   for (int i = 0; i < bags.length; i++) {
 
-    // skips empty arrays 
-    if (bags[i] == null) continue;
-
 //compares the bag chosen with the bag after it 
     for (int j = i + 1; j < bags.length; j++) {
-
-      if (bags[j] == null) continue;
 
 // calculates the distance between two bags 
       float distance = dist(
@@ -108,8 +103,6 @@ void draw() {
 
   // displays each bag
   for (int i = 0; i < bags.length; i++) {
-
-    if (bags[i] == null) continue;
 
 // checks whether 'al' or a specific shape is selected 
     if (selectedShape.equals("All") ||
