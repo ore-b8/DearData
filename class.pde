@@ -37,7 +37,7 @@ class Bag {
     vy = random(-1, 1);
   }
 
-  void update() {
+  void move() {
     x += vx;
     y += vy;
 
