@@ -158,9 +158,6 @@ void keyPressed() {
   if (key == '4') {
     selectedShape = "Shopping Bag";
   }
-  if (key == '6'){
-    selectedShape = "Other";
-  }
   if (key == '5'){
     selectedShape = "Crossbody bag";
   }
