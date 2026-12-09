@@ -67,7 +67,7 @@ void draw() {
   for (int i = 0; i < bags.length; i++) {
 
   {
-      bags[i].update();
+      bags[i].move();
     }
   }
 
